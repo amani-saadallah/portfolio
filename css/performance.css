@@ -1,0 +1,58 @@
+/* Performance Optimizations - Portfolio Amani Saadallah */
+
+/* Critical CSS - Above the fold */
+/* Ces styles sont critiques et doivent être chargés en premier */
+
+/* Lazy load non-critical animations */
+.skill-progress::after {
+  will-change: transform;
+  transform: translateZ(0); /* Force GPU acceleration */
+}
+
+.modern-card {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Optimize images */
+img {
+  image-rendering: optimizeQuality;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Prefetch important resources */
+.preload-fonts {
+  font-display: swap; /* Ensure text is visible during font swap */
+}
+
+/* Reduce layout thrashing */
+.hero-particles > div {
+  contain: layout style paint;
+}
+
+/* Optimize animations for 60fps */
+@keyframes optimizedFloat {
+  0%, 100% { 
+    transform: translateY(0px) translateZ(0);
+  }
+  50% { 
+    transform: translateY(-20px) translateZ(0);
+  }
+}
+
+.profile-card {
+  animation: optimizedFloat 6s ease-in-out infinite;
+}
+
+/* Critical resource hints */
+/* Add to head:
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/profile.png">
+*/
+
+/* Minimize repaints */
+.timeline-marker,
+.skill-progress {
+  contain: layout style;
+}

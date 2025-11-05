@@ -1,0 +1,130 @@
+/* ============================================
+   CERTIFICATIONS - SIMPLE & CLEAN DESIGN
+   ============================================ */
+
+/* Filtres de certifications */
+.cert-filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.cert-filter-btn {
+  padding: 10px 25px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  color: #2c3e50;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.cert-filter-btn:hover {
+  background: #f8f9fa;
+  border-color: #007bff;
+  color: #007bff;
+  transform: translateY(-2px);
+}
+
+.cert-filter-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Items de certification */
+.cert-item {
+  transition: all 0.4s ease;
+}
+
+.cert-item.hidden {
+  display: none !important;
+}
+
+.cert-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border-color: #007bff;
+}
+
+.cert-card a {
+  display: block;
+  text-decoration: none;
+}
+
+.cert-card img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.cert-card a:hover img {
+  transform: scale(1.05);
+}
+
+.cert-card h5 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.cert-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.cert-card .badge {
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  margin: 2px;
+}
+
+/* Fix pour gap dans Bootstrap 4 */
+.cert-card .d-flex.gap-2 > * {
+  margin: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cert-card {
+    padding: 15px;
+  }
+  
+  .cert-card img {
+    max-width: 150px;
+  }
+  
+  .cert-card h5 {
+    font-size: 1rem;
+  }
+  
+  .cert-card p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,45 @@
+/* Debug CSS - Portfolio Amani Saadallah */
+
+/* Force navbar visibility - DEBUG */
+.navbar {
+  background: red !important; /* Temporary - to check if navbar is visible */
+  height: 70px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Debug: Highlight all sections */
+[id] {
+  border: 2px solid blue !important;
+  margin: 10px 0 !important;
+}
+
+/* Debug: Show hidden elements */
+* {
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Remove after debugging */
+.debug-info {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px;
+  z-index: 9999;
+  font-size: 12px;
+}
+
+/* Console debugging */
+.navbar::after {
+  content: "NAVBAR LOADED";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  background: green;
+  color: white;
+  padding: 2px 5px;
+  font-size: 10px;
+}

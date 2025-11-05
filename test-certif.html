@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Badges Certifications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .cert-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #06b6d4;
+        }
+        .cert-card img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+        .cert-card h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .cert-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin: 3px;
+            font-weight: 500;
+        }
+        .badge-cloud { background: #06b6d4; color: white; }
+        .badge-network { background: #0ea5e9; color: white; }
+        .badge-office { background: #10b981; color: white; }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .status.success { background: #d1fae5; color: #065f46; }
+        .status.error { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Test des Badges de Certification</h1>
+        
+        <div class="grid">
+            <!-- Oracle Cloud Foundations -->
+            <div class="cert-card">
+                <img src="img/certifications/Oracle-Cloud-Infrastructure-Certified-Foundations-Associate.jpeg" 
+                     alt="Oracle Cloud Foundations"
+                     onerror="this.parentElement.classList.add('error'); this.style.display='none'; this.nextElementSibling.textContent='❌ Image non trouvée';">
+                <p class="img-status"></p>
+                <h3>Oracle Cloud Infrastructure</h3>
+                <p>Certified Foundations Associate</p>
+                <span class="badge badge-cloud">Cloud</span>
+            </div>
+
+            <!-- Oracle Cloud DevOps -->
+            <div class="cert-card">
+                <img src="img/certifications/Oracle-Cloud-Infrastructure-Certified-DevOps-Professional.jpg" 
+                     alt="Oracle Cloud DevOps"
+                     onerror="this.parentElement.classList.add('error'); this.style.display='none'; this.nextElementSibling.textContent='❌ Image non trouvée';">
+                <p class="img-status"></p>
+                <h3>Oracle Cloud Infrastructure</h3>
+                <p>Certified DevOps Professional</p>
+                <span class="badge badge-cloud">Cloud</span>
+            </div>
+
+            <!-- CCNA Intro to Networks -->
+            <div class="cert-card">
+                <img src="img/certifications/ccna-introduction-to-networks.png" 
+                     alt="CCNA Introduction to Networks"
+                     onerror="this.parentElement.classList.add('error'); this.style.display='none'; this.nextElementSibling.textContent='❌ Image non trouvée';">
+                <p class="img-status"></p>
+                <h3>CCNA</h3>
+                <p>Introduction to Networks</p>
+                <span class="badge badge-network">Réseau</span>
+            </div>
+
+            <!-- CCNA Switching & Routing -->
+            <div class="cert-card">
+                <img src="img/certifications/ccna-switching-routing-and-wireless-essentials.1.png" 
+                     alt="CCNA Switching Routing"
+                     onerror="this.parentElement.classList.add('error'); this.style.display='none'; this.nextElementSibling.textContent='❌ Image non trouvée';">
+                <p class="img-status"></p>
+                <h3>CCNA</h3>
+                <p>Switching, Routing and Wireless Essentials</p>
+                <span class="badge badge-network">Réseau</span>
+            </div>
+
+            <!-- CCNA Enterprise -->
+            <div class="cert-card">
+                <img src="img/certifications/ccna-enterprise-networking-security-and-automation.png" 
+                     alt="CCNA Enterprise"
+                     onerror="this.parentElement.classList.add('error'); this.style.display='none'; this.nextElementSibling.textContent='❌ Image non trouvée';">
+                <p class="img-status"></p>
+                <h3>CCNA</h3>
+                <p>Enterprise Networking, Security and Automation</p>
+                <span class="badge badge-network">Réseau</span>
+            </div>
+
+            <!-- Microsoft Excel -->
+            <div class="cert-card">
+                <img src="img/certifications/microsoft-office-specialist-excel-associate-office-2019.png" 
+                     alt="Microsoft Excel"
+                     onerror="this.parentElement.classList.add('error'); this.style.display='none'; this.nextElementSibling.textContent='❌ Image non trouvée';">
+                <p class="img-status"></p>
+                <h3>Microsoft Office Specialist</h3>
+                <p>Excel Associate (Office 2019)</p>
+                <span class="badge badge-office">Bureautique</span>
+            </div>
+        </div>
+
+        <div id="result" class="status" style="margin-top: 40px;">
+            <strong>✅ Si vous voyez toutes les images ci-dessus, les badges fonctionnent parfaitement !</strong><br>
+            <small>Si une image ne s'affiche pas, vous verrez "❌ Image non trouvée"</small>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const images = document.querySelectorAll('.cert-card img');
+            let loadedCount = 0;
+            let errorCount = 0;
+
+            images.forEach(img => {
+                if (img.complete && img.naturalHeight !== 0) {
+                    loadedCount++;
+                }
+            });
+
+            setTimeout(() => {
+                const allImages = document.querySelectorAll('.cert-card img');
+                allImages.forEach(img => {
+                    if (!img.complete || img.naturalHeight === 0) {
+                        errorCount++;
+                    } else {
+                        loadedCount++;
+                    }
+                });
+
+                const result = document.getElementById('result');
+                if (errorCount === 0) {
+                    result.className = 'status success';
+                    result.innerHTML = `<strong>✅ PARFAIT ! Toutes les ${loadedCount} images sont chargées avec succès !</strong><br><small>Vos badges de certification s'affichent correctement dans index.html</small>`;
+                } else {
+                    result.className = 'status error';
+                    result.innerHTML = `<strong>⚠️ ${loadedCount} image(s) chargée(s), ${errorCount} image(s) manquante(s)</strong><br><small>Vérifiez que tous les fichiers sont dans le dossier img/certifications/</small>`;
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

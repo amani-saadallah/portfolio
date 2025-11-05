@@ -1,0 +1,184 @@
+/* ============================================
+   SKILLS TAGS - MODERN DESIGN
+   ============================================ */
+
+/* Container pour les tags */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px;
+}
+
+/* Style des tags individuels */
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2c3e50;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet de brillance au survol */
+.skill-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.skill-tag:hover::before {
+  left: 100%;
+}
+
+/* Hover effect */
+.skill-tag:hover {
+  transform: translateY(-3px);
+  border-color: #06b6d4;
+  background: linear-gradient(135deg, #fff 0%, #f0fdff 100%);
+  box-shadow: 
+    0 8px 20px rgba(6, 182, 212, 0.15),
+    0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+/* Icônes dans les tags */
+.skill-tag i {
+  font-size: 16px;
+  color: #06b6d4;
+  transition: all 0.3s ease;
+}
+
+.skill-tag:hover i {
+  transform: scale(1.2) rotate(5deg);
+  color: #0891b2;
+}
+
+/* Animation d'apparition */
+@keyframes skillTagAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.skill-tag {
+  animation: skillTagAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+/* Délai d'animation pour effet cascade */
+.skill-tag:nth-child(1) { animation-delay: 0.05s; }
+.skill-tag:nth-child(2) { animation-delay: 0.1s; }
+.skill-tag:nth-child(3) { animation-delay: 0.15s; }
+.skill-tag:nth-child(4) { animation-delay: 0.2s; }
+.skill-tag:nth-child(5) { animation-delay: 0.25s; }
+.skill-tag:nth-child(6) { animation-delay: 0.3s; }
+.skill-tag:nth-child(7) { animation-delay: 0.35s; }
+.skill-tag:nth-child(8) { animation-delay: 0.4s; }
+.skill-tag:nth-child(9) { animation-delay: 0.45s; }
+.skill-tag:nth-child(10) { animation-delay: 0.5s; }
+.skill-tag:nth-child(11) { animation-delay: 0.55s; }
+.skill-tag:nth-child(12) { animation-delay: 0.6s; }
+.skill-tag:nth-child(13) { animation-delay: 0.65s; }
+.skill-tag:nth-child(14) { animation-delay: 0.7s; }
+.skill-tag:nth-child(15) { animation-delay: 0.75s; }
+
+/* Style des icônes de catégorie */
+.skill-icon {
+  position: relative;
+  display: inline-block;
+}
+
+.skill-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.1));
+  border-radius: 50%;
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.modern-card:hover .skill-icon::before {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.2));
+}
+
+.skill-icon i {
+  transition: all 0.3s ease;
+}
+
+.modern-card:hover .skill-icon i {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skill-tags {
+    gap: 8px;
+  }
+  
+  .skill-tag {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  
+  .skill-tag i {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .skill-tags {
+    gap: 6px;
+  }
+  
+  .skill-tag {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .skill-tag i {
+    font-size: 13px;
+  }
+}
+
+/* Animation au scroll */
+[data-animate].is-visible .skill-tag {
+  animation: skillTagAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+/* Effet de pulsation sur les cartes */
+@keyframes cardPulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 8px 30px rgba(6, 182, 212, 0.15);
+  }
+}
+
+#skill .modern-card:hover {
+  animation: cardPulse 2s ease-in-out infinite;
+}

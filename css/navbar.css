@@ -1,0 +1,493 @@
+/* ============================================
+   NAVBAR ULTRA-MODERNE ET PROFESSIONNELLE
+   ============================================ */
+
+.navbar-modern {
+    padding: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    z-index: 1050;
+    height: 70px; /* Hauteur fixe de la navbar */
+}
+
+.navbar-modern .container-fluid {
+    padding: 0 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Compensation du fixed navbar pour éviter la collision avec le contenu */
+body {
+    padding-top: 70px; /* Même hauteur que la navbar */
+}
+
+/* Ajustement pour la section hero */
+.hero-section {
+    margin-top: -70px; /* Compense le padding-top du body */
+    padding-top: 70px; /* Ajoute l'espace nécessaire */
+}
+
+/* S'assurer que les autres sections ne sont pas affectées */
+section:not(.hero-section),
+div[id]:not(#home) {
+    scroll-margin-top: 80px; /* Espace pour le scroll vers ancre */
+}
+
+/* État scrollé */
+.navbar-modern.scrolled {
+    background: rgba(15, 23, 42, 0.98);
+    box-shadow: 0 4px 30px rgba(6, 182, 212, 0.2);
+}
+
+.navbar-modern.scrolled .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.navbar-modern.scrolled .nav-link:hover,
+.navbar-modern.scrolled .nav-link.active {
+    color: var(--secondary-color) !important;
+}
+
+.navbar-modern.scrolled .brand-icon {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: white;
+}
+
+.navbar-modern.scrolled .brand-text {
+    color: white;
+}
+
+/* ============================================
+   LOGO / BRAND
+   ============================================ */
+
+.navbar-brand {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.brand-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+.brand-icon:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 25px rgba(6, 182, 212, 0.4);
+}
+
+.brand-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease;
+}
+
+/* ============================================
+   NAVIGATION LINKS
+   ============================================ */
+
+.navbar-nav {
+    gap: 0.5rem;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 1rem !important;
+    color: var(--text-color) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link i {
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover i,
+.nav-link.active i {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.nav-link span {
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover span {
+    transform: translateX(5px);
+}
+
+/* Ligne de soulignement animée */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    border-radius: 3px 3px 0 0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.nav-link.active {
+    color: var(--secondary-color) !important;
+    font-weight: 600;
+}
+
+/* ============================================
+   BOUTON CTA
+   ============================================ */
+
+.navbar-cta {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.navbar-cta .btn-modern {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ============================================
+   MOBILE TOGGLE
+   ============================================ */
+
+.navbar-toggler {
+    border: none;
+    padding: 0.5rem;
+    background: transparent;
+    position: relative;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-toggler:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: none !important;
+}
+
+.navbar-toggler-icon i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover .navbar-toggler-icon i {
+    color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+.navbar-modern.scrolled .navbar-toggler-icon i {
+    color: white;
+}
+
+/* ============================================
+   COLLAPSE ANIMATION
+   ============================================ */
+
+.navbar-collapse {
+    transition: all 0.3s ease;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablette et mobile */
+@media (max-width: 991px) {
+    .navbar-modern {
+        height: 65px; /* Hauteur réduite sur mobile */
+    }
+    
+    body {
+        padding-top: 65px;
+    }
+    
+    .hero-section {
+        margin-top: -65px;
+        padding-top: 65px;
+    }
+    
+    .navbar-modern .container-fluid {
+        padding: 0 1rem;
+    }
+    
+    .brand-text {
+        display: none;
+    }
+    
+    .brand-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .navbar-collapse {
+        margin-top: 1rem;
+        background: white;
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-modern.scrolled .navbar-collapse {
+        background: rgba(15, 23, 42, 0.98);
+    }
+    
+    .navbar-nav {
+        gap: 0;
+    }
+    
+    .nav-link {
+        padding: 1rem !important;
+        border-radius: 8px;
+        margin-bottom: 0.25rem;
+    }
+    
+    .nav-link i {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .nav-link::after {
+        display: none;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(6, 182, 212, 0.1);
+    }
+    
+    .navbar-modern.scrolled .nav-link:hover,
+    .navbar-modern.scrolled .nav-link.active {
+        background: rgba(6, 182, 212, 0.2);
+    }
+    
+    .navbar-cta {
+        padding: 1rem 0 0 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        margin-top: 1rem;
+    }
+    
+    .navbar-modern.scrolled .navbar-cta {
+        border-top-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    .navbar-cta .btn-modern {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Mobile petit */
+@media (max-width: 575px) {
+    .navbar-modern {
+        height: 60px; /* Hauteur encore plus réduite sur petit mobile */
+    }
+    
+    body {
+        padding-top: 60px;
+    }
+    
+    .hero-section {
+        margin-top: -60px;
+        padding-top: 60px;
+    }
+    
+    .navbar-modern .container-fluid {
+        padding: 0 0.75rem;
+    }
+    
+    .brand-wrapper {
+        gap: 0.5rem;
+    }
+    
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+/* Desktop large */
+@media (min-width: 1400px) {
+    .navbar-modern .container-fluid {
+        max-width: 1320px;
+        margin: 0 auto;
+    }
+}
+
+/* ============================================
+   ANIMATIONS D'APPARITION
+   ============================================ */
+
+.navbar-modern {
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Animation des items au hover */
+.nav-item {
+    animation: fadeInNav 0.3s ease;
+    animation-fill-mode: both;
+}
+
+.nav-item:nth-child(1) { animation-delay: 0.05s; }
+.nav-item:nth-child(2) { animation-delay: 0.1s; }
+.nav-item:nth-child(3) { animation-delay: 0.15s; }
+.nav-item:nth-child(4) { animation-delay: 0.2s; }
+.nav-item:nth-child(5) { animation-delay: 0.25s; }
+.nav-item:nth-child(6) { animation-delay: 0.3s; }
+.nav-item:nth-child(7) { animation-delay: 0.35s; }
+.nav-item:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes fadeInNav {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   EFFET DE BADGE POUR NOTIFICATIONS (optionnel)
+   ============================================ */
+
+.nav-item.has-badge {
+    position: relative;
+}
+
+.nav-item.has-badge::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    right: 0.5rem;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    border: 2px solid white;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+/* ============================================
+   ACCESSIBILITÉ
+   ============================================ */
+
+.nav-link:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Réduire les animations si l'utilisateur préfère */
+@media (prefers-reduced-motion: reduce) {
+    .navbar-modern,
+    .nav-link,
+    .brand-icon,
+    .nav-item {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   MODE DARK (pour cohérence avec le reste)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    .navbar-modern {
+        background: rgba(15, 23, 42, 0.98);
+    }
+    
+    .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    .brand-text {
+        color: white;
+    }
+    
+    .navbar-collapse {
+        background: rgba(15, 23, 42, 0.98);
+    }
+}
